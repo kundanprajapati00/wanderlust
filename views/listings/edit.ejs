@@ -1,0 +1,95 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+  <div class="row">
+    <div class="col-8 offset-2">
+      <br />
+
+      <h2>Edit your Listing :- <%= list._id %></h2>
+      <br /><br />
+
+      <form
+        method="post"
+        action="/listing/<%= list._id %>?_method=PATCH"
+        novalidate
+        class="needs-validation"
+        enctype="multipart/form-data"
+      >
+        <div class="mb-2">
+          <label class="form-label"><b>Title</b></label>
+          <input
+            type="text"
+            class="form-control"
+            name="listing[title]"
+            value="<%= list.title %>"
+            required
+          />
+          <div class="valid-feedback">Looks good..</div>
+          <div class="invalid-feedback">Enter the Title.</div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label"><b>Description</b></label>
+          <textarea name="listing[description]" class="form-control" required>
+<%= list.description %></textarea
+          >
+        </div>
+
+        <div class="mb-2">
+          Original Listing Image <br />
+          <img src="<%= originalImgUrl %>" alt="" />
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label"><b>upload Image</b></label>
+          <input
+            type="file"
+            class="form-control"
+            name="listing[image]"
+            value="<%= list.image.url %>"
+          />
+        </div>
+
+        <div class="row">
+          <div class="mb-2 col-md-4">
+            <label class="form-label"><b>Price</b></label>
+            <input
+              type="number"
+              class="form-control"
+              name="listing[price]"
+              min="0"
+              value="<%= list.price %>"
+              required
+            />
+            <div class="invalid-feedback">Enter valid price</div>
+          </div>
+
+          <div class="mb-2 col-md-8">
+            <label class="form-label"><b>Country</b></label>
+            <input
+              type="text"
+              class="form-control"
+              name="listing[country]"
+              value="<%= list.country %>"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label"><b>Location</b></label>
+          <input
+            type="text"
+            class="form-control"
+            name="listing[location]"
+            value="<%= list.location %>"
+            required
+          />
+        </div>
+
+        <br /><br />
+        <button class="btn btn-dark">Submit</button>
+        <br /><br />
+      </form>
+    </div>
+  </div>
+</body>
